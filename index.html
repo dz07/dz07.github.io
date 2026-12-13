@@ -1,408 +1,819 @@
-<!DOCTYPE HTML>
-<!--
-	Prologue by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Zohair Diab</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en" data-sky="night">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Zohair Diab · DevOps Engineer and Agent Skills</title>
+	<meta name="description" content="Zohair Diab, DevOps and Cloud Ops engineer in Casablanca (CKA, CKS, AWS, Azure). CV, experience and agent skills: /dat, /shelf and /shopctl." />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://dz07.github.io/" />
+	<meta property="og:title" content="Zohair Diab · DevOps Engineer and Agent Skills" />
+	<meta property="og:description" content="CKA/CKS-certified DevOps engineer building agent skills: technical architecture documents, skill shelving and one-command online shops." />
+	<meta property="og:image" content="https://dz07.github.io/images/foto2.jpg" />
+	<meta name="theme-color" content="#060714" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 
-		<!-- Header -->
-			<div id="header">
+	<script>
+	/* ===== Sky engine: the real sky over Casablanca, computed before the page paints ===== */
+	window.SKY = (function () {
+		var LAT = 33.5731, LON = -7.5898, TZ = 'Africa/Casablanca';
+		var R = Math.PI / 180, DAY = 86400000, MIN = 60000;
+		var SYNODIC = 29.530588853, NEW_MOON_REF = Date.UTC(2000, 0, 6, 18, 14);
 
-				<div class="top">
+		function sunTimes(ms) {
+			var n = Math.floor(ms / DAY) - 10957; /* days from 2000-01-01 (UTC date of ms) */
+			var Js = n - LON / 360;
+			var M = (357.5291 + 0.98560028 * Js) % 360;
+			var C = 1.9148 * Math.sin(M * R) + 0.02 * Math.sin(2 * M * R) + 0.0003 * Math.sin(3 * M * R);
+			var L = (M + C + 180 + 102.9372) % 360;
+			var Jt = 2451545 + Js + 0.0053 * Math.sin(M * R) - 0.0069 * Math.sin(2 * L * R);
+			var d = Math.asin(Math.sin(L * R) * Math.sin(23.4397 * R));
+			var cw = (Math.sin(-0.833 * R) - Math.sin(LAT * R) * Math.sin(d)) / (Math.cos(LAT * R) * Math.cos(d));
+			var w = Math.acos(Math.max(-1, Math.min(1, cw))) / R;
+			var toMs = function (j) { return (j - 2440587.5) * DAY; };
+			return { rise: toMs(Jt - w / 360), noon: toMs(Jt), set: toMs(Jt + w / 360) };
+		}
 
-					<!-- Logo -->
-						<div id="logo">
-							<span class="image avatar48"><img src="images/foto2.jpg" alt="" /></span>
-							<h1 id="title">Zohair Diab</h1>
-							<p>Data Scientist</p>
-						</div>
+		function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+		function mix(a, b, t) { a = hex(a); b = hex(b); return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }).join(',') + ')'; }
+		function mix3(A, B, t) { return [mix(A[0], B[0], t), mix(A[1], B[1], t), mix(A[2], B[2], t)]; }
+		function clamp(x) { return Math.max(0, Math.min(1, x)); }
 
-					<!-- Nav -->
-						<nav id="nav">
-							<ul>
-								<!--<li><a href="#top" id="top-link"><span class="icon solid fa-home">Home</span></a></li> 
-								<li><a href="#portfolio" id="portfolio-link"><span class="icon solid fa-th">Portfolio</span></a></li>
-								<li><a href="#about" id="about-link"><span class="icon solid fa-user">About Me</span></a></li>
-								-->
+		/* Sky colours: top, middle, horizon */
+		var NIGHT = ['#060714', '#0A0B22', '#121238'];
+		var PREDAWN = ['#110E33', '#241A50', '#4A2A66'];
+		var DAWN = ['#24195A', '#4E2A6C', '#93436A'];
+		var MORNING = ['#A3CFF7', '#CBE5FB', '#F1F7FF'];
+		var NOON = ['#8EC3F5', '#BEDCF9', '#EAF4FF'];
+		var LATE = ['#A6C8EE', '#D2E1F5', '#FBEADB'];
+		var GOLDEN = ['#2A1E5C', '#62306F', '#A3455F'];
+		var DUSK = ['#0F0C2E', '#211845', '#3E2458'];
 
-								<li><a href="#top" id="top-link"><span class="icon solid fa-home">Home</span></a></li>
-								<li><a href="#portfolio" id="portfolio-link"><span class="icon solid fa-th">Portfolio</span></a></li>
-								<li><a href="#blog" id="blog-link"><span class="icon solid fa-book-open">Certificates</span></a></li>
-								<!--<li><a href="https://eugenia-anello.medium.com/" id="contact-link"><span class="icon solid fa-user">blog</span></a></li>-->
-								<li><a href="#education" id="about-link"><span class="icon solid fa-university">Education</span></a></li>
-								<li><a href="#work" id="work-link"><span class="icon solid fa-briefcase">Work</span></a></li>
+		function moon(ms) {
+			var age = (((ms - NEW_MOON_REF) / DAY) % SYNODIC + SYNODIC) % SYNODIC;
+			var f = age / SYNODIC;
+			var names = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent', 'New moon'];
+			return { age: age, f: f, lit: (1 - Math.cos(2 * Math.PI * f)) / 2, name: names[Math.floor(f * 8 + 0.5)] };
+		}
 
-							<!--	<li><a href="#contact" id="contact-link"><span class="icon solid fa-envelope">Contact</span></a></li>!-->
-							</ul>
-						</nav>
+		function state(ms) {
+			var today = sunTimes(ms), prev = sunTimes(ms - DAY), next = sunTimes(ms + DAY);
+			var rise = today.rise, set = today.set;
+			var phase, colors, theta, body, p, glow;
+			var dawnA = rise - 45 * MIN, dawnB = rise + 30 * MIN, duskA = set - 30 * MIN, duskB = set + 45 * MIN;
 
+			if (ms >= rise && ms <= set) {
+				p = (ms - rise) / (set - rise); theta = Math.PI - p * Math.PI; body = 'sun';
+			} else {
+				var a = ms > set ? set : prev.set, b = ms > set ? next.rise : rise;
+				p = (ms - a) / (b - a); theta = -p * Math.PI; body = 'moon';
+			}
+
+			if (ms >= dawnA && ms < dawnB) {
+				phase = 'twilight'; colors = mix3(PREDAWN, DAWN, clamp((ms - dawnA) / (dawnB - dawnA)));
+			} else if (ms >= dawnB && ms <= duskA) {
+				phase = 'day';
+				var dp = (ms - dawnB) / (duskA - dawnB);
+				colors = dp < 0.5 ? mix3(MORNING, NOON, dp * 2) : mix3(NOON, LATE, (dp - 0.5) * 2);
+			} else if (ms > duskA && ms <= duskB) {
+				phase = 'twilight'; colors = mix3(GOLDEN, DUSK, clamp((ms - duskA) / (duskB - duskA)));
+			} else {
+				phase = 'night'; colors = NIGHT.slice();
+			}
+
+			/* Soft glow in the page sky that follows the sun or the moon across the screen */
+			var gx, gy;
+			if (body === 'sun') { gx = 10 + 80 * p; gy = 34 - 24 * Math.sin(Math.PI * p); }
+			else { gx = 90 - 80 * p; gy = 34 - 20 * Math.sin(Math.PI * p); }
+			if (phase === 'twilight') { gx = ms < rise + 30 * MIN && ms > rise - 46 * MIN ? 10 : 90; gy = 36; }
+			if (phase === 'day') glow = 'rgba(255, 244, 205, 0.75)';
+			else if (phase === 'twilight') glow = 'rgba(255, 150, 100, 0.38)';
+			else glow = 'rgba(190, 200, 255, 0.10)';
+
+			return { ms: ms, phase: phase, colors: colors, theta: theta, body: body, rise: rise, set: set, moon: moon(ms), glow: glow, gx: gx, gy: gy };
+		}
+
+		var fmt;
+		try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+		catch (e) { fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+		function time(ms) { return fmt.format(new Date(ms)); }
+		function midnight(ms) {
+			var parts = time(ms).split(':');
+			var d = new Date(ms);
+			return ms - ((+parts[0] * 60 + +parts[1]) * 60 + d.getUTCSeconds()) * 1000 - d.getUTCMilliseconds();
+		}
+
+		function paint(s) {
+			var root = document.documentElement;
+			root.setAttribute('data-sky', s.phase);
+			root.style.setProperty('--sky-top', s.colors[0]);
+			root.style.setProperty('--sky-mid', s.colors[1]);
+			root.style.setProperty('--sky-bottom', s.colors[2]);
+			root.style.setProperty('--glow', s.glow);
+			root.style.setProperty('--glow-x', s.gx.toFixed(1) + '%');
+			root.style.setProperty('--glow-y', s.gy.toFixed(1) + '%');
+			var meta = document.querySelector('meta[name="theme-color"]');
+			if (meta) meta.setAttribute('content', s.phase === 'day' ? '#EAF4FF' : s.phase === 'twilight' ? '#1A1440' : '#060714');
+		}
+
+		var now = state(Date.now());
+		paint(now);
+		return { state: state, paint: paint, time: time, midnight: midnight, sunTimes: sunTimes };
+	})();
+	</script>
+
+	<style>
+		@property --sky-top { syntax: '<color>'; inherits: true; initial-value: #060714; }
+		@property --sky-mid { syntax: '<color>'; inherits: true; initial-value: #0A0B22; }
+		@property --sky-bottom { syntax: '<color>'; inherits: true; initial-value: #121238; }
+
+		/* ---------- Themes: night (galactic), twilight (dawn and dusk), day ---------- */
+		:root {
+			--bg: #060714; --text: #EEF0FF; --muted: #A3A6CF; --soft: #CDD0F2;
+			--panel: rgba(16, 18, 52, 0.72); --line: rgba(160, 168, 255, 0.16); --line-strong: rgba(160, 168, 255, 0.32);
+			--a1: #8B6CFF; --a2: #6FE7F0; --a3: #FF6AC1;
+			--side-bg: rgba(8, 9, 28, 0.82); --icon-dim: #6B6E9E; --badge-bg: #0D0F2E;
+			--chip-bg: rgba(139, 108, 255, 0.12); --chip-text: #D9D2FF; --chip2-bg: rgba(111, 231, 240, 0.08); --chip2-text: #BFF6FA;
+			--btn-from: #8B6CFF; --btn-to: #6A4CF0; --btn-shadow: rgba(139, 108, 255, 0.8);
+			--dial-day: rgba(255, 214, 120, 0.05); --dial-night: rgba(120, 130, 255, 0.07);
+			--stars: 1;
+			--name: "Chakra Petch", "Space Grotesk", system-ui, sans-serif; /* Chakra Petch Bold Italic, free (SIL Open Font License) */
+			--display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+			--sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+			--mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			--side: 17.5rem;
+			transition: --sky-top 1.4s ease, --sky-mid 1.4s ease, --sky-bottom 1.4s ease;
+		}
+		:root[data-sky="twilight"] {
+			--bg: #1A1440; --text: #FFF3EA; --muted: #EBCFD3; --soft: #F6DED8;
+			--panel: rgba(36, 20, 60, 0.62); --line: rgba(255, 196, 170, 0.18); --line-strong: rgba(255, 196, 170, 0.34);
+			--a1: #FF8F6B; --a2: #FFC46B; --a3: #FF6AA8;
+			--side-bg: rgba(26, 15, 46, 0.8); --icon-dim: #B08A9C; --badge-bg: #2A1846;
+			--chip-bg: rgba(255, 143, 107, 0.16); --chip-text: #FFDCCD; --chip2-bg: rgba(255, 196, 107, 0.14); --chip2-text: #FFE3B5;
+			--btn-from: #FF8F6B; --btn-to: #E8577A; --btn-shadow: rgba(255, 120, 100, 0.7);
+			--dial-day: rgba(255, 170, 110, 0.08); --dial-night: rgba(150, 110, 220, 0.08);
+			--stars: 0.45;
+		}
+		:root[data-sky="day"] {
+			--bg: #EAF4FF; --text: #10203F; --muted: #3E4D6C; --soft: #22314F;
+			--panel: rgba(255, 255, 255, 0.8); --line: rgba(16, 32, 63, 0.12); --line-strong: rgba(16, 32, 63, 0.24);
+			--a1: #2450D8; --a2: #055A66; --a3: #B8306F;
+			--side-bg: rgba(255, 255, 255, 0.74); --icon-dim: #7A88A6; --badge-bg: #FFFFFF;
+			--chip-bg: rgba(36, 80, 216, 0.09); --chip-text: #1D3FA6; --chip2-bg: rgba(5, 90, 102, 0.09); --chip2-text: #055A66;
+			--btn-from: #3A6DF5; --btn-to: #2450D8; --btn-shadow: rgba(36, 80, 216, 0.45);
+			--dial-day: rgba(255, 200, 80, 0.12); --dial-night: rgba(36, 80, 216, 0.05);
+			--stars: 0;
+		}
+
+		*, *::before, *::after { box-sizing: border-box; }
+		html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+		body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; transition: color .6s ease; }
+		img { display: block; max-width: 100%; }
+		a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+		:focus-visible { outline: 2px solid var(--a2); outline-offset: 3px; border-radius: 4px; }
+		code { font-family: var(--mono); }
+		h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+		p { margin: 0; }
+		.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+		/* ---------- Sky backdrop ---------- */
+		.sky { position: fixed; inset: 0; z-index: -3; pointer-events: none; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%); }
+		.sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(38rem 26rem at var(--glow-x, 80%) var(--glow-y, 20%), var(--glow, transparent), transparent 70%); transition: background 1.4s ease; }
+		#stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--stars); transition: opacity 1.4s ease; }
+
+		/* ---------- Sidebar ---------- */
+		.side { position: fixed; top: 0; left: 0; bottom: 0; width: var(--side); display: flex; flex-direction: column; padding: 2rem 1.5rem 1.5rem; background: var(--side-bg); border-right: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 20; overflow-y: auto; }
+		.id { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+		.id img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--a1); }
+		.id strong { display: block; font-family: var(--name); font-style: italic; font-weight: 700; font-size: 1.12rem; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
+		.id span { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.3; margin-top: 0.15rem; white-space: nowrap; }
+		.nav { list-style: none; margin: 2.25rem 0 0; padding: 0; }
+		.nav a { display: flex; align-items: center; gap: 0.9rem; padding: 0.58rem 0.8rem; border-radius: 10px; text-decoration: none; color: var(--muted); font-size: 0.97rem; transition: color .15s, background-color .15s; }
+		.nav a i { width: 1.1rem; text-align: center; font-size: 0.9rem; color: var(--icon-dim); transition: color .15s; }
+		.nav a:hover { color: var(--text); background: var(--chip-bg); }
+		.nav a.is-active { color: var(--text); background: var(--chip-bg); }
+		.nav a.is-active i, .nav a:hover i { color: var(--a1); }
+
+		/* Sky control: preview the sky at another hour */
+		.skyctl { margin-top: auto; padding: 1rem 0 1.1rem; border-top: 1px solid var(--line); }
+		.skyctl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+		.skyctl-head output { font-family: var(--mono); font-size: 0.95rem; color: var(--text); }
+		.skyctl input[type=range] { width: 100%; margin: 0.6rem 0 0; accent-color: var(--a1); cursor: pointer; }
+		.skyctl button { margin-top: 0.5rem; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--a1); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+		.social { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+		.social a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); text-decoration: none; transition: color .15s, border-color .15s; }
+		.social a:hover { color: var(--a1); border-color: var(--a1); }
+		.menu-btn { display: none; }
+
+		/* ---------- Main ---------- */
+		main { margin-left: var(--side); overflow-x: clip; }
+		.sec { padding: clamp(4rem, 8vw, 6.5rem) clamp(1.5rem, 5vw, 4.5rem); border-top: 1px solid var(--line); }
+		.inner { max-width: 62rem; margin: 0 auto; }
+		.sec-title { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 0.75rem; }
+		.sec-lead { color: var(--muted); max-width: 40rem; margin-bottom: 2.75rem; }
+
+		.btn { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.8em 1.4em; border-radius: 999px; font-weight: 600; font-size: 0.98rem; text-decoration: none; line-height: 1.2; transition: box-shadow .15s, border-color .15s; }
+		.btn-glow { background: linear-gradient(135deg, var(--btn-from), var(--btn-to)); color: #fff; box-shadow: 0 8px 28px -8px var(--btn-shadow); }
+		.btn-glow:hover { box-shadow: 0 10px 34px -4px var(--btn-shadow); }
+		.btn-line { border: 1px solid var(--line-strong); color: var(--text); }
+		.btn-line:hover { border-color: var(--a1); }
+
+		/* ---------- Hero with the sky dial ---------- */
+		.hero { min-height: 100vh; display: flex; align-items: center; border-top: 0; }
+		.hero .inner { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3rem; align-items: center; }
+		.hero-where { color: var(--a2); font-size: 0.98rem; margin-bottom: 1.25rem; }
+		.hero h1 { font-family: var(--name); font-style: italic; font-weight: 700; font-size: clamp(2.6rem, 5.6vw, 4.8rem); line-height: 1; letter-spacing: 0.005em; text-transform: uppercase; }
+		.hero-sub { margin-top: 1.25rem; font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.5; max-width: 32rem; }
+		.hero-bio { margin-top: 1.25rem; color: var(--muted); max-width: 34rem; }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+		.orbit { position: relative; width: 100%; max-width: 26rem; aspect-ratio: 1; margin: 0 auto; container-type: inline-size; }
+		.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+		.dial .half-day { fill: var(--dial-day); }
+		.dial .half-night { fill: var(--dial-night); }
+		.dial .ring { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+		.dial .horizon { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 5; }
+		.dial .mark { fill: var(--muted); }
+		.cert-ring { position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed var(--line); transform: translate(-50%, -50%); }
+		.spin { position: absolute; inset: 0; animation: spin 80s linear infinite; }
+		.sat { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(35cqw) rotate(calc(-1 * var(--a))); }
+		.sat-in { width: 0; height: 0; animation: spin 80s linear infinite reverse; }
+		.sat b { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--mono); font-weight: 500; font-size: 0.78rem; padding: 0.3em 0.75em; border-radius: 999px; background: var(--badge-bg); border: 1px solid var(--line-strong); color: var(--text); box-shadow: 0 2px 14px -4px var(--btn-shadow); }
+		.planet { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--a1), 0 0 60px 6px var(--btn-shadow); }
+		.planet img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+		.body { position: absolute; width: 14%; aspect-ratio: 1; transform: translate(-50%, -50%); transition: left 1.2s ease, top 1.2s ease; z-index: 2; }
+		.body svg { width: 100%; height: 100%; display: block; overflow: visible; }
+		.body .sun { filter: drop-shadow(0 0 10px rgba(255, 200, 80, 0.9)) drop-shadow(0 0 28px rgba(255, 170, 60, 0.55)); }
+		.body .moon { filter: drop-shadow(0 0 10px rgba(200, 210, 255, 0.55)); }
+		[data-body="sun"] .moon, [data-body="moon"] .sun { display: none; }
+		.dial-caption { margin-top: 1.1rem; text-align: center; font-size: 0.88rem; color: var(--muted); }
+		@keyframes spin { to { transform: rotate(360deg); } }
+		@media (prefers-reduced-motion: reduce) { .spin, .sat-in { animation: none; } html { scroll-behavior: auto; } .body { transition: none; } }
+
+		/* ---------- Agent skills ---------- */
+		.skill { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem 3rem; padding: 2.25rem; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+		.skill + .skill { margin-top: 1.5rem; }
+		.cmd { font-family: var(--mono); font-weight: 500; font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; display: block; }
+		.cmd-alt { margin-top: 0.4rem; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+		.status { display: inline-flex; align-items: center; gap: 0.5em; margin-top: 1.1rem; font-size: 0.85rem; font-weight: 600; padding: 0.3em 0.85em; border-radius: 999px; }
+		.status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+		.status-live { color: var(--a2); background: var(--chip2-bg); }
+		.status-wip { color: var(--a3); background: var(--chip-bg); }
+		.stat { margin-top: 1.5rem; }
+		.stat strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.2; color: var(--a2); }
+		.stat span { font-size: 0.88rem; color: var(--muted); }
+		.skill h3 { font-size: 1.2rem; line-height: 1.35; }
+		.skill-lead { margin-top: 0.6rem; color: var(--muted); }
+		.skill-lead code { overflow-wrap: anywhere; }
+		.facts { margin: 1.5rem 0 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.7rem 1.25rem; font-size: 0.98rem; }
+		.facts dt { color: var(--muted); font-size: 0.9rem; padding-top: 0.1rem; }
+		.facts dd { margin: 0; }
+		.facts ul { margin: 0; padding-left: 1.1rem; }
+		.facts li { margin: 0.15rem 0; }
+		.facts li::marker { color: var(--a1); }
+		.facts .chips { padding-left: 0; }
+		.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+		.chips li { font-size: 0.85rem; padding: 0.2em 0.7em; border-radius: 6px; background: var(--chip-bg); color: var(--chip-text); }
+		.chips.mono li { font-family: var(--mono); background: var(--chip2-bg); color: var(--chip2-text); }
+		.term { margin: 0; padding: 1rem 1.15rem; border-radius: 12px; background: #0B1024; border: 1px solid var(--line); font-family: var(--mono); font-size: 0.85rem; line-height: 1.75; color: #DADDFE; overflow-x: auto; white-space: pre; }
+		.term .cm { color: #8A8DBF; }
+		.term .pr { color: #6FE7F0; }
+		.progress { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+		.progress li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+		.progress .st { font-size: 0.8rem; font-weight: 600; }
+		.st-done { color: var(--a2); }
+		.st-next { color: var(--a3); }
+		.st-then { color: var(--muted); }
+		.custom { margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.6rem 2.25rem; border: 1px dashed var(--line-strong); border-radius: 20px; }
+		.custom h3 { font-size: 1.05rem; }
+		.custom p { color: var(--muted); margin-top: 0.3rem; }
+
+		/* ---------- Experience ---------- */
+		.track { list-style: none; margin: 0; padding: 0 0 0 2rem; position: relative; }
+		.track::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: linear-gradient(var(--a2), var(--a1) 40%, transparent); }
+		.stop { position: relative; padding-bottom: 2.5rem; }
+		.stop:last-child { padding-bottom: 0; }
+		.stop::before { content: ""; position: absolute; left: -2rem; top: 0.45rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--a1); box-shadow: 0 0 12px var(--btn-shadow); }
+		.stop:first-child::before { border-color: var(--a2); background: var(--a2); }
+		.stop-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; }
+		.stop h3 { font-size: 1.1rem; }
+		.stop .org { color: var(--a2); font-weight: 600; font-family: var(--sans); }
+		.stop .when { font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+		.stop ul { margin: 0.7rem 0 0; padding-left: 1.1rem; color: var(--soft); max-width: 46rem; list-style: disc; }
+		.stop li { margin: 0.25rem 0; }
+		.stop li::marker { color: var(--a1); }
+
+		/* ---------- Certifications ---------- */
+		.certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+		.cert { display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+		.cert i { font-size: 1.35rem; color: var(--a2); margin-bottom: 1rem; }
+		.cert strong { font-weight: 600; line-height: 1.35; }
+		.cert span { font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem; }
+		.cert a { margin-top: auto; padding-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--a1); }
+		.earlier { margin-top: 1.75rem; font-size: 0.92rem; color: var(--muted); }
+		.earlier a { color: var(--soft); }
+
+		/* ---------- Tech stack ---------- */
+		.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+		.group { padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+		.group h3 { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; color: var(--muted); margin-bottom: 0.8rem; }
+		.langs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; list-style: none; margin: 0; padding: 0; }
+		.langs span { color: var(--muted); }
+
+		/* ---------- Projects ---------- */
+		.projects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+		.projects a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); transition: border-color .15s; }
+		.projects a:hover { border-color: var(--a1); }
+		.projects img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+		.projects img.contain { object-fit: contain; padding: 1rem; }
+		.projects span { display: block; padding: 0.85rem 1rem 1rem; font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
+
+		/* ---------- Education ---------- */
+		.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+		.edu article { padding: 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+		.edu i { color: var(--a1); font-size: 1.2rem; margin-bottom: 0.9rem; display: block; }
+		.edu h3 { font-family: var(--sans); font-weight: 600; font-size: 1.08rem; line-height: 1.4; }
+		.edu .school { color: var(--a2); font-size: 0.95rem; margin-top: 0.2rem; }
+		.edu p:last-child { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+
+		/* ---------- Contact ---------- */
+		.contact { text-align: center; }
+		.contact .sec-lead { margin-left: auto; margin-right: auto; }
+		.mail { display: inline-block; font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 3.2vw, 2.1rem); text-decoration: none; padding-bottom: 0.2rem; border-bottom: 2px solid var(--a1); word-break: break-word; }
+		.mail:hover { color: var(--a1); }
+		.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem 2rem; list-style: none; margin: 2rem 0 0; padding: 0; color: var(--muted); }
+		.contact-links i { margin-right: 0.45rem; color: var(--a1); }
+		.foot { margin-top: 4rem; font-size: 0.85rem; color: var(--muted); }
+
+		/* ---------- Responsive ---------- */
+		@media (max-width: 1180px) {
+			.skill { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+			.stat { margin-top: 1rem; }
+			.certs, .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		}
+		@media (max-width: 960px) {
+			.side { transform: translateX(-100%); transition: transform .25s ease; width: min(20rem, 85vw); }
+			body.nav-open .side { transform: none; box-shadow: 0 0 0 100vmax rgba(3, 3, 12, 0.55); }
+			.menu-btn { display: grid; place-items: center; position: fixed; top: 0.9rem; right: 0.9rem; z-index: 30; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--side-bg); color: var(--text); font-size: 1.05rem; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+			main { margin-left: 0; }
+			.hero { min-height: auto; padding-top: 5.5rem; }
+			.hero .inner { grid-template-columns: minmax(0, 1fr); }
+			.orbit { max-width: min(22rem, 80vw); }
+		}
+		@media (max-width: 640px) {
+			body { font-size: 1rem; }
+			.skill { padding: 1.5rem; }
+			.facts { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+			.facts dd { margin-bottom: 0.7rem; }
+			.certs, .stack, .edu { grid-template-columns: minmax(0, 1fr); }
+			.progress li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+			.custom { padding: 1.5rem; }
+			.sat b { font-size: 0.7rem; }
+		}
+	</style>
+</head>
+<body>
+	<div class="sky" aria-hidden="true"></div>
+	<canvas id="stars" aria-hidden="true"></canvas>
+
+	<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+
+	<!-- Sidebar -->
+	<aside class="side" id="sidebar">
+		<a class="id" href="#top">
+			<img src="images/foto2.jpg" alt="" width="48" height="48" />
+			<span><strong>Zohair Diab</strong><span>DevOps Engineer, Cloud Ops</span></span>
+		</a>
+		<nav aria-label="Sections">
+			<ul class="nav">
+				<li><a href="#top"><i class="fas fa-user-astronaut" aria-hidden="true"></i>Home</a></li>
+				<li><a href="#skills"><i class="fas fa-rocket" aria-hidden="true"></i>Agent Skills</a></li>
+				<li><a href="#experience"><i class="fas fa-briefcase" aria-hidden="true"></i>Experience</a></li>
+				<li><a href="#certifications"><i class="fas fa-award" aria-hidden="true"></i>Certifications</a></li>
+				<li><a href="#stack"><i class="fas fa-layer-group" aria-hidden="true"></i>Tech Stack</a></li>
+				<li><a href="#projects"><i class="fas fa-meteor" aria-hidden="true"></i>Projects</a></li>
+				<li><a href="#education"><i class="fas fa-university" aria-hidden="true"></i>Education</a></li>
+				<li><a href="#contact"><i class="fas fa-satellite-dish" aria-hidden="true"></i>Contact</a></li>
+			</ul>
+		</nav>
+		<div class="skyctl">
+			<div class="skyctl-head"><label for="skyRange" id="skyLabel">Sky over Casablanca now</label><output id="skyTime" for="skyRange">--:--</output></div>
+			<input type="range" id="skyRange" min="0" max="1435" step="5" value="720" aria-describedby="skyLabel" />
+			<button type="button" id="skyLive" hidden>Back to the live sky</button>
+		</div>
+		<ul class="social">
+			<li><a href="https://www.linkedin.com/in/diab-zohair" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+			<li><a href="https://github.com/dz07" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+			<li><a href="mailto:zohairdiab07@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+		</ul>
+	</aside>
+
+	<main>
+
+		<!-- Home -->
+		<section class="sec hero" id="top">
+			<div class="inner">
+				<div>
+					<p class="hero-where" id="heroWhere">DevOps and Cloud Ops engineer in Casablanca, Morocco</p>
+					<h1>Zohair Diab</h1>
+					<p class="hero-sub">I run production Kubernetes, and I build agent skills that let AI do that work safely.</p>
+					<p class="hero-bio">I lead the migration of Kubernetes workloads from DigitalOcean to on-prem Proxmox with Talos and Ceph, after DevOps roles at Orange Business, Marjane and Capgemini. My skills turn that experience into tools an agent can load: architecture documents, lighter skill menus and one-command online shops.</p>
+					<div class="hero-actions">
+						<a class="btn btn-glow" href="#skills"><i class="fas fa-rocket" aria-hidden="true"></i>See my agent skills</a>
+						<a class="btn btn-line" href="#contact">Contact me</a>
+					</div>
 				</div>
 
-				<div class="bottom">
-
-					<!-- Social Icons -->
-						<ul class="icons">
-							<!-- <li><a href="https://eugenia-anello.medium.com/" class="icon brands fa-medium" style="-webkit-tap-highlight-color: rgba(0, 0, 0, 0);" target="_blank"><span class="label">Medium</span></a></li> -->
-							<li><a href="https://linkedin.com/in/diab-zohair" class="icon brands fa-linkedin" style="-webkit-tap-highlight-color: rgba(0, 0, 0, 0);" target="_blank"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://github.com/dz07" class="icon brands fa-github" target="_blank"><span class="label" >Github</span></a></li>
-							<!-- <li><a href="https://twitter.com/AnelloEugenia" class="icon brands fa-twitter" target="_blank"><span class="label">Twitter</span></a></li> -->
-
-						<!--	<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="https://github.com/eugeniaring" class="icon brands fa-github" target="_blank"><span class="label" >Github</span></a></li>
-							<li><a href="https://www.linkedin.com/in/eugenia-anello/" class="icon brands fa-linkedin" style="-webkit-tap-highlight-color: rgba(0, 0, 0, 0);" target="_blank"><span class="label">LinkedIn</span></a></li>-->
-						<!--	<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>-->
-							 <li><a href="mailto: zohairdiab07@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li> 
-						</ul>
-
-				</div>
-
-			</div>
-
-		<!-- Main -->
-			<div id="main">
-
-				<!-- Intro -->
-					<section id="top" class="one dark cover">
-						<div class="container">
-
-							<header>
-								<h2 class="alt">Hi! I'm Zohair!</h2>
-								<p>I am a Machine Learning Enthusiast, a Senior year student at the Moroccan School of Engineering Sciences (EMSI). I am particularly interested in the end-to-end application of machine learning.</p>
-							</header>
-
-							<footer>
-								<a href="#portfolio" class="button scrolly">Check my portfolio</a>
-							</footer>
-
+				<div>
+					<div class="orbit" id="orbit" data-body="sun" aria-hidden="true">
+						<svg class="dial" viewBox="0 0 400 400">
+							<path class="half-day" d="M8,200 A192,192 0 0 1 392,200 Z" />
+							<path class="half-night" d="M392,200 A192,192 0 0 1 8,200 Z" />
+							<circle class="ring" cx="200" cy="200" r="192" />
+							<line class="horizon" x1="8" y1="200" x2="392" y2="200" />
+							<circle class="mark" cx="8" cy="200" r="3" />
+							<circle class="mark" cx="392" cy="200" r="3" />
+							<circle class="mark" cx="200" cy="8" r="2" />
+							<circle class="mark" cx="200" cy="392" r="2" />
+						</svg>
+						<div class="cert-ring"></div>
+						<div class="spin">
+							<div class="sat" style="--a: 18deg;"><div class="sat-in"><b>CKA</b></div></div>
+							<div class="sat" style="--a: 90deg;"><div class="sat-in"><b>CKS</b></div></div>
+							<div class="sat" style="--a: 162deg;"><div class="sat-in"><b>AWS SA</b></div></div>
+							<div class="sat" style="--a: 234deg;"><div class="sat-in"><b>AZ-104</b></div></div>
+							<div class="sat" style="--a: 306deg;"><div class="sat-in"><b>AZ-400</b></div></div>
 						</div>
-					</section>
-
-				<!-- Portfolio -->
-					<section id="portfolio" class="two">
-						<div class="container">
-
-							<header>
-								<h2>Project Portfolio</h2>
-							</header>
-
-							<!--<p>Vitae natoque dictum etiam semper magnis enim feugiat convallis convallis
-							egestas rhoncus ridiculus in quis risus amet curabitur tempor orci penatibus.
-							Tellus erat mauris ipsum fermentum etiam vivamus eget. Nunc nibh morbi quis
-							fusce hendrerit lacus ridiculus.</p>-->
-
-							<div class="row">
-								<div class="col-4 col-12-mobile" style="width: 50%;">
-										<article class="item">
-										<header>
-											<h3 class="portf">NLP Sentiment Analysis in Arabic Dialect</h3>
-										</header>
-										<a href="https://github.com/dz07/NLP_SentimentAnalysis_ArabicDialect" class="image fit" target="_blank"><img src="images/nlp.png" height="300" alt="" /></a>
-										<header>
-										<!--	<h3><strong>Variational Autoencoder with Pytorch</strong></h3>
-										</header>-->
-										<p style="text-align:left;font-size:18px"></p>
-									</article>
-									<article class="item">
-										<header>
-											<h3 class="portf">Python Package Zdiab_tools</h3>
-										</header>
-										<a href="https://github.com/dz07/Zdiab_tools" class="image fit" target="_blank">
-											<img src="images/PyPI_logo.svg.png" height="300" alt="" />
-										
-										</a>
-									</article>
-									<!-- <article class="item">
-										<header>
-											<h3 class="portf">Predicting the Remaining Useful Life of Turbofan Engine</h3>
-										</header>
-										<a href="https://github.com/eugeniaring/PHM08-Challenge-Data-Set" class="image fit" target="_blank"><img src="images/rul.png" alt="" /></a>
-									
-									</article> -->
-								</div>
-								<div class="col-4 col-12-mobile" style="width: 50%;">
-									<article class="item">
-										<header>
-											<h3 class="portf">Reinforcement learning game LUX AI</h3>
-										</header>
-										<a href="https://github.com/dz07/Lux-AI" class="image fit" target="_blank"><img src="https://raw.githubusercontent.com/Lux-AI-Challenge/Lux-Design-2021/master/assets/daynightshift.gif"  height="280" width="180" alt="" /></a>
-							
-									</article>
-									<article class="item">
-										<header>
-											<h3 class="portf">Machine Learning Voice Authentication</h3>
-										</header>
-										<a href="https://github.com/diabelmehdi/Machine-Learning-for-Speaker-Identification" class="image fit" target="_blank"><img src="images/gmm.png" alt="" /></a>
-										
-									<!-- </article>
-									<article class="item">
-										<header>
-											<h3 class="portf">Generalized Additive Models with R</h3>
-										</header>
-										<a href="https://github.com/eugeniaring/Medium-Articles/tree/main/Statistics" class="image fit" target="_blank"><img src="images/gam.jfif" alt="" /></a>
-										
-									</article> -->
-								</div>
-								<!--<div class="col-4 col-12-mobile">
-									<article class="item">
-										<a href="https://towardsdatascience.com/an-introduction-to-probability-sampling-methods-7a936e486b5?sk=590cb6b5faf84709f158b77b998b6c1a" class="image fit" target="_blank"><img src="images/adshap.png" alt="" /></a>
-										<header>
-											<h3>Interpretation of Isolation Forest with SHAP</h3>
-										</header>
-									</article>
-									<article class="item">
-										<a href="https://pub.towardsai.net/predicting-the-remaining-useful-life-of-turbofan-engine-f38a17391cac?sk=32f6f00a3f24c7fb4bf6082c51ba63ff" class="image fit" target="_blank"><img src="images/rul.png" alt="" /></a>
-										<header>
-											<h3>Predicting the Remaining Useful Life of Turbofan Engine</h3>
-										</header>
-									</article>
-								</div>
-							</div>
-
-						</div>-->
-					</section>
-					<section id="blog" class="two">
-						<div class="container">
-
-							<header>
-								<h2>Certificates</h2>
-							</header>
-
-							<!--<p>Vitae natoque dictum etiam semper magnis enim feugiat convallis convallis
-							egestas rhoncus ridiculus in quis risus amet curabitur tempor orci penatibus.
-							Tellus erat mauris ipsum fermentum etiam vivamus eget. Nunc nibh morbi quis
-							fusce hendrerit lacus ridiculus.</p>-->
-
-							<div class="row">
-								<div class="col-4 col-12-mobile" style="width: 50%;">
-										<article class="item">
-										<header>
-											<h3 class="portf">AWS Certified Cloud Practitioner</h3>
-										</header>
-										<a href="https://www.credly.com/badges/0bc05dff-f56d-4c49-9673-7e4489642266/public_url" class="image fity"  target="_blank"><img src="https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png"  alt="" /></a>
-										<header>
-										<!--	<h3><strong>Variational Autoencoder with Pytorch</strong></h3>
-										</header>-->
-										<p style="text-align:left;font-size:18px"></p>
-									</header>
-									</article>
-									<article class="item">
-										<header>
-											<h3 class="portf">Applied Data Science II: Machine Learning & Statistical Analysis</h3>
-										</header>
-										<a href="https://www.credly.com/badges/5eec0a80-5595-49e9-9c56-607e9aba58cc/public_url" class="image fity" target="_blank"><img src="images/wqu.png"  alt="" /></a>
-										<header>
-										<p style="text-align:left;font-size:18px"></p> 
-									</header>
-									</article>
-									<!--<article class="item">
-										<header>
-											<h3 class="portf">Understanding the HTML Basics for Web Scraping</h3>
-										</header>
-										<a href="https://betterprogramming.pub/understanding-html-basics-for-web-scraping-ae351ee0b3f9?sk=63f225c2557434bcb8cee1995995ebcb" class="image fit" target="_blank"><img src="images/htmlbasics.png" alt="" /></a>
-									
-									</article> -->
-								</div>
-								<div class="col-4 col-12-mobile" style="width: 50%;">
-									<article class="item">
-										<header>
-											<h3 class="portf">IBM Z Xplore - Advanced</h3>
-										</header>
-										<a href="https://www.credly.com/badges/8dc86d16-0465-4d77-be04-d9ad1b336c88/public_url"  class="image fity" target="_blank"><img src="images/ibm.png" alt="" /></a>
-										<header>
-											<p style="text-align:left;font-size:18px"></p> 
-										</header>
-									</article>
-									<article class="item">
-										<header>
-											<h3 class="portf">AWS re/Start Graduate</h3>
-										</header>
-										<a href="https://www.credly.com/badges/28e015ca-9acb-4020-a6a1-891d9e9576d8/public_url" class="image fity" target="_blank"><img src="images/aws.png"  alt="" /></a>
-										<header>
-											<p style="text-align:left;font-size:18px"></p> 
-										</header>
-									</article>
-									<!-- <article class="item">
-										<header>
-											<h3 class="portf">How To Deal With Time Series Using Pandas and Plotly Express</h3>
-										</header>
-										<a href="https://betterprogramming.pub/how-to-deal-with-time-series-using-pandas-and-plotly-express-45b6848432df?sk=dd9b50849df263715bb9067f4c06340c" class="image fit" target="_blank"><img src="images/timeseries.png" alt="" /></a>
-										
-									</article> -->
-								</div>
-								<!--<div class="col-4 col-12-mobile">
-									<article class="item">
-										<a href="https://towardsdatascience.com/an-introduction-to-probability-sampling-methods-7a936e486b5?sk=590cb6b5faf84709f158b77b998b6c1a" class="image fit" target="_blank"><img src="images/adshap.png" alt="" /></a>
-										<header>
-											<h3>Interpretation of Isolation Forest with SHAP</h3>
-										</header>
-									</article>
-									<article class="item">
-										<a href="https://pub.towardsai.net/predicting-the-remaining-useful-life-of-turbofan-engine-f38a17391cac?sk=32f6f00a3f24c7fb4bf6082c51ba63ff" class="image fit" target="_blank"><img src="images/rul.png" alt="" /></a>
-										<header>
-											<h3>Predicting the Remaining Useful Life of Turbofan Engine</h3>
-										</header>
-									</article>
-								</div>
-							</div>
-
-						</div>-->
-					</section>
-				<!-- About Me -->
-					<section id="education" class="three">
-					<header><h2>Education</h2></header>	
-					<div class="container">
-					<div class="row">
-						<div class="col-4 col-12-mobile" style="width: 33.333%;">
-							<article class="item">
-			
-								<a href="#" class="image fit" target="_blank"><img src="images/datascience.jpeg" alt="" /></a>
-		
-								<header>
-									<h3 style="font-weight: 500;">Engineering in Computer Methods Applied to Business Management at EMSI Casablanca</h3>
-									<p>2021-Ongoing</p>
-								</header>
-								<p style="text-align:left;font-size:18px"></p>
-							</article>
-						</div>
-						<div class="col-4 col-12-mobile" style="width: 33.333%;">
-							<article class="item">
-								<a href="#" class="image fit" target="_blank"><img src="images/FPK.png" height="190" width="290" alt=""></a>
-								<header>
-									<h3 style="font-weight: 500;">Bachelor's Degree in Mathematical and Computer Science at University Polydisciplinaire Khouribga</h3>
-									<p>2017-2020</p>
-								</header>
-							</article>
-						</div>
-						<div class="col-4 col-12-mobile" style="width: 33.333%;">
-							<article class="item">
-								<a href="#" class="image fit" target="_blank"><img src="images/words.jpg" alt=""></a>
-								<header>
-									<h3 style="font-weight: 500;">Scientific Baccalaureate Diploma, High School Al Chorouk, Khouribga</h3>
-									<p>2014-2015</p>
-								</header>
-							</article>
-						</div>
+						<div class="planet"><img src="images/foto2.jpg" alt="" /></div>
+						<div class="body" id="skyBody" style="left: 50%; top: 2%;">
+							<svg class="sun" viewBox="0 0 100 100">
+								<defs><radialGradient id="sunGrad" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFF8DC" /><stop offset="0.55" stop-color="#FFD45C" /><stop offset="1" stop-color="#FFAA2E" /></radialGradient></defs>
+								<circle cx="50" cy="50" r="48" fill="url(#sunGrad)" />
+							</svg>
+							<svg class="moon" viewBox="0 0 100 100">
+								<circle cx="50" cy="50" r="48" fill="#2A2E56" stroke="rgba(200,210,255,0.35)" stroke-width="1.5" />
+								<path id="moonLit" d="M50,2 A48,48 0 0 1 50,98 A48,48 0 0 1 50,2" fill="#F1F2FF" />
+							</svg>
 						</div>
 					</div>
-					</section>
-
-					<section id="work" class="four">
-						<header><h2>Work Experience</h2></header>	
-						<div class="container">
-						<div class="row">
-							<div class="col-4 col-12-mobile" style="width: 100%;">
-								<article class="item">
-			
-									<header>
-										<h3 style="font-weight: 500; font-size: 1.3em;">Artificial Intelligence Intern at GAISIE’SO SARL </h3>
-										<p>March 2022 - June 2022</p>
-										<p style="line-height : 30px;"> Contribute with the AI team to set up an Intelligent Virtual Agent using RASA framework.</p>
-									</header>
-				
-								</article>
-							</div>
-							<!-- <div class="col-4 col-12-mobile" style="width: 100%;">
-								<article class="item">
-									
-									<header>
-										<h3 style="font-weight: 500; font-size: 1.3em;">Technical Writer on Medium</h3>
-										<p>December 2020 - Present</p>
-										<p>I wrote articles about Machine Learning for <a href="https://towardsdatascience.com/" target="_blank">Towards Data Science</a>, <a href="https://pub.towardsai.net/" target="_blank">Towards AI</a>, <a href="https://betterprogramming.pub/" target="_blank">Better Programming</a>, and <a href="https://medium.com/dataseries" target="_blank">Data Series</a> </p>
-									</header>
-								</article>
-							</div> -->
-							<div class="col-4 col-12-mobile" style="width: 100%;">
-								<article class="item">
-									
-									<header>
-										<h3 style="font-weight: 500; font-size: 1.3em;">Developer Intern at OCP Group</h3>
-										<p>March 2021 - June 2021</p>
-										<p style="line-height : 30px;">Refurbishment of a recruitment website and optimize the process. </p>
-									</header>
-								</article>
-							</div>
-							</div>
-						</div>
-						</section>
-					<!--	<div class="container">
-
-							<header>
-								<h2>My learning path</h2>
-							</header>
-
-							<a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a>
-
-							<p>Tincidunt eu elit diam magnis pretium accumsan etiam id urna. Ridiculus
-							ultricies curae quis et rhoncus velit. Lobortis elementum aliquet nec vitae
-							laoreet eget cubilia quam non etiam odio tincidunt montes. Elementum sem
-							parturient nulla quam placerat viverra mauris non cum elit tempus ullamcorper
-							dolor. Libero rutrum ut lacinia donec curae mus vel quisque sociis nec
-							ornare iaculis.</p>
-
-						</div>-->
-						
-					
-
-					<!--</section>-->
-
-
-				<!-- Contact -->
-				<!--	<section id="contact" class="four">
-						<div class="container">
-
-							<header>
-								<h2>Contact</h2>
-							</header>
-
-							<p>Elementum sem parturient nulla quam placerat viverra
-							mauris non cum elit tempus ullamcorper dolor. Libero rutrum ut lacinia
-							donec curae mus. Eleifend id porttitor ac ultricies lobortis sem nunc
-							orci ridiculus faucibus a consectetur. Porttitor curae mauris urna mi dolor.</p>
-
-							<form method="post" action="#">
-								<div class="row">
-									<div class="col-6 col-12-mobile"><input type="text" name="name" placeholder="Name" /></div>
-									<div class="col-6 col-12-mobile"><input type="text" name="email" placeholder="Email" /></div>
-									<div class="col-12">
-										<textarea name="message" placeholder="Message"></textarea>
-									</div>
-									<div class="col-12">
-										<input type="submit" value="Send Message" />
-									</div>
-								</div>
-							</form>
-
-						</div>
-					</section>
-
+					<p class="dial-caption" id="dialCaption">The real sun and moon over Casablanca.</p>
+				</div>
 			</div>
+		</section>
 
-		<!-- Footer -->
-			<div id="footer">
+		<!-- Agent skills -->
+		<section class="sec" id="skills" aria-labelledby="skills-title">
+			<div class="inner">
+				<h2 class="sec-title" id="skills-title">Agent skills</h2>
+				<p class="sec-lead">Built from my own production work, in the open SKILL.md format. They run in Claude Code and the other agents that support it.</p>
 
-				<!-- Copyright -->
-					<ul class="copyright">
-						<li>&copy; All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
+				<article class="skill">
+					<div>
+						<code class="cmd">/dat</code>
+						<span class="status status-live">Available</span>
+					</div>
+					<div>
+						<h3>A classic DAT (Document d'Architecture Technique), as a Word file</h3>
+						<p class="skill-lead">For handing a system to reviewers, management or a hosting provider.</p>
+						<dl class="facts">
+							<dt>Input</dt>
+							<dd>Your real system (repo, .env, configs) plus the names and roles you give it.</dd>
+							<dt>Output</dt>
+							<dd>One file, <code>DAT-&lt;System&gt;-v1.docx</code>, following the standard plan:
+								<ul class="chips" style="margin-top: 0.6rem;">
+									<li>Cover, document control, table of contents</li>
+									<li>Context</li>
+									<li>Requirements (EF/ENF)</li>
+									<li>Constraints</li>
+									<li>Architecture figure</li>
+									<li>Software and technical parts</li>
+									<li>Matrice des flux</li>
+									<li>Security</li>
+									<li>Sizing</li>
+									<li>PCA/PRA</li>
+									<li>MCO/MCS</li>
+									<li>ADRs</li>
+									<li>Risk register</li>
+								</ul>
+							</dd>
+							<dt>Rules</dt>
+							<dd>It states gaps openly. The version stays v1 until you say "v2". French DAT terms are kept, even in English.</dd>
+							<dt>Trigger</dt>
+							<dd><code>/dat</code>, or any request for a "DAT" or a "dossier d'architecture".</dd>
+						</dl>
+					</div>
+				</article>
 
+				<article class="skill">
+					<div>
+						<code class="cmd">/shelf</code>
+						<p class="cmd-alt">skill-shelf, inside skill-router</p>
+						<span class="status status-live">Available</span>
+						<p class="stat"><strong>~50k → 15k</strong><span>tokens per request</span></p>
+					</div>
+					<div>
+						<h3>About 600 skills on disk, without paying their menu cost</h3>
+						<p class="skill-lead">Keeps the skills, agents, commands and hooks of disabled plugins on disk, so they are out of every request until you need one. A Rust tool builds the index at <code>~/.claude/shelf.idx</code>.</p>
+						<dl class="facts">
+							<dt>Commands</dt>
+							<dd><pre class="term"><span class="pr">shelf</span> find &lt;terms&gt;   <span class="cm"># rank shelved items + how to load</span>
+<span class="pr">shelf</span> cost           <span class="cm"># tokens active vs shelved</span>
+<span class="pr">shelf</span> index          <span class="cm"># rebuild after a plugin change</span></pre></dd>
+							<dt>In use</dt>
+							<dd>A hook adds a "Shelf match" note when your prompt fits a shelved item. The agent proposes it in one line and loads it only if you say yes.</dd>
+						</dl>
+					</div>
+				</article>
+
+				<article class="skill">
+					<div>
+						<code class="cmd">/shopctl</code>
+						<p class="cmd-alt">the shop skill</p>
+						<span class="status status-wip">In progress</span>
+					</div>
+					<div>
+						<h3>A full online shop on any Linux VM, monitoring included</h3>
+						<p class="skill-lead">Turns three shops I built by hand into one sellable skill. Coming to <a href="https://www.agensi.io/" target="_blank" rel="noopener">Agensi</a> as text only: the Rust source is built on the buyer's VM.</p>
+						<dl class="facts">
+							<dt>Input</dt>
+							<dd>A VM with SSH, a domain (or sslip.io), and the shop data: name, languages, theme, products.</dd>
+							<dt>Output</dt>
+							<dd>
+								<ul>
+									<li>Medusa backend with Postgres and Redis</li>
+									<li>Rust storefront: a static fr/ar/en site with SEO, rebuilt automatically when products change</li>
+									<li>Caddy HTTPS</li>
+									<li>Monitoring: Beszel plus a Rust watchdog with Telegram/ntfy alerts</li>
+									<li>Offsite backups</li>
+									<li>A report with the URLs and the admin login</li>
+								</ul>
+							</dd>
+							<dt>Commands</dt>
+							<dd><ul class="chips mono"><li>shopctl new</li><li>init</li><li>deploy</li><li>monitor</li><li>backup</li><li>doctor</li></ul></dd>
+							<dt>Status</dt>
+							<dd>
+								<ol class="progress">
+									<li><span class="st st-done">Done</span><span>storegen: byte-identical to the old JS, 4× faster, in a 6 MB image</span></li>
+									<li><span class="st st-next">To build</span><span>The unified template, the CLI and the watchdog</span></li>
+									<li><span class="st st-then">Then</span><span>Review, and packaging into the Agensi zip</span></li>
+								</ol>
+							</dd>
+						</dl>
+					</div>
+				</article>
+
+				<div class="custom">
+					<div>
+						<h3>Need a skill for your own stack?</h3>
+						<p>Tell me your platform and what your agent should handle.</p>
+					</div>
+					<a class="btn btn-line" href="mailto:zohairdiab07@gmail.com?subject=Agent%20skill%20request"><i class="fas fa-envelope" aria-hidden="true"></i>Request a skill</a>
+				</div>
 			</div>
+		</section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+		<!-- Experience -->
+		<section class="sec" id="experience" aria-labelledby="experience-title">
+			<div class="inner">
+				<h2 class="sec-title" id="experience-title">Experience</h2>
+				<p class="sec-lead">Four DevOps roles since 2023, from cloud pipelines to on-prem clusters.</p>
+				<ol class="track">
+					<li class="stop">
+						<div class="stop-head"><h3>DevOps Engineer, Kubernetes Ops · <span class="org">EBRAND</span></h3><span class="when">Aug 2025 – present</span></div>
+						<ul>
+							<li>Leading the migration of Kubernetes workloads from DigitalOcean to on-premises Proxmox with Talos OS.</li>
+							<li>Managing cluster provisioning, configuration and automation.</li>
+							<li>Creating and configuring Proxmox VMs and network infrastructure.</li>
+							<li>Overseeing Ceph storage integration, persistent volume migration and high availability.</li>
+						</ul>
+					</li>
+					<li class="stop">
+						<div class="stop-head"><h3>DevOps Engineer · <span class="org">Orange Business</span></h3><span class="when">Sep 2024 – Aug 2025</span></div>
+						<ul>
+							<li>Improved Kubernetes cluster operations and high availability.</li>
+							<li>Built GitLab CI/CD workflows tailored to the organization's needs.</li>
+							<li>Worked across teams to align cloud-native solutions with business goals.</li>
+						</ul>
+					</li>
+					<li class="stop">
+						<div class="stop-head"><h3>DevOps Engineer · <span class="org">Marjane Mall</span></h3><span class="when">Jun 2024 – Aug 2024</span></div>
+						<ul>
+							<li>Managed VMs, databases and Azure services to meet project requirements and performance targets.</li>
+							<li>Reduced costs through FinOps and efficient resource use.</li>
+							<li>Automated builds and deployments with GitHub Actions.</li>
+						</ul>
+					</li>
+					<li class="stop">
+						<div class="stop-head"><h3>DevOps Engineer · <span class="org">Capgemini TS</span></h3><span class="when">Mar 2023 – May 2024</span></div>
+						<ul>
+							<li>Automated deployment, scaling and management of containerized applications on Kubernetes.</li>
+							<li>Streamlined CI/CD with GitHub Actions for automated build, test and deployment.</li>
+							<li>Provisioned infrastructure with Terraform and wrote automation scripts in PowerShell and Python.</li>
+						</ul>
+					</li>
+				</ol>
+			</div>
+		</section>
 
-	</body>
+		<!-- Certifications -->
+		<section class="sec" id="certifications" aria-labelledby="certifications-title">
+			<div class="inner">
+				<h2 class="sec-title" id="certifications-title">Certifications</h2>
+				<p class="sec-lead">Each one links to its public record.</p>
+				<ul class="certs">
+					<li class="cert"><i class="fas fa-dharmachakra" aria-hidden="true"></i><strong>Certified Kubernetes Administrator (CKA)</strong><span>The Linux Foundation</span><a href="https://www.credly.com/badges/1cb4bf50-6fb7-4e29-bab8-ce4f53970aaf/public_url" target="_blank" rel="noopener">Verify credential<span class="sr-only">: CKA</span></a></li>
+					<li class="cert"><i class="fas fa-shield-alt" aria-hidden="true"></i><strong>Certified Kubernetes Security Specialist (CKS)</strong><span>The Linux Foundation</span><a href="https://www.credly.com/badges/41d80cc6-508b-4aaa-9e8e-635393a7cbf4/public_url" target="_blank" rel="noopener">Verify credential<span class="sr-only">: CKS</span></a></li>
+					<li class="cert"><i class="fab fa-aws" aria-hidden="true"></i><strong>AWS Certified Solutions Architect</strong><span>Amazon Web Services</span><a href="https://www.credly.com/badges/307896be-e764-4e57-a20e-9de420ccf585/public_url" target="_blank" rel="noopener">Verify credential<span class="sr-only">: AWS Solutions Architect</span></a></li>
+					<li class="cert"><i class="fab fa-microsoft" aria-hidden="true"></i><strong>Azure DevOps Engineer Expert (AZ&#8209;400)</strong><span>Microsoft</span><a href="https://learn.microsoft.com/api/credentials/share/en-us/DIABZOHAIR-8351/F9FD05200661AA41?sharingId=A4D3DA0A6E2D24A" target="_blank" rel="noopener">Verify credential<span class="sr-only">: AZ-400</span></a></li>
+					<li class="cert"><i class="fab fa-microsoft" aria-hidden="true"></i><strong>Azure Administrator Associate (AZ&#8209;104)</strong><span>Microsoft</span><a href="https://learn.microsoft.com/api/credentials/share/en-us/DIABZOHAIR-8351/F901643E6867C51?sharingId=A4D3DA0A6E2D24A" target="_blank" rel="noopener">Verify credential<span class="sr-only">: AZ-104</span></a></li>
+				</ul>
+				<p class="earlier">Earlier badges:
+					<a href="https://www.credly.com/badges/0bc05dff-f56d-4c49-9673-7e4489642266/public_url" target="_blank" rel="noopener">AWS Certified Cloud Practitioner</a>,
+					<a href="https://www.credly.com/badges/28e015ca-9acb-4020-a6a1-891d9e9576d8/public_url" target="_blank" rel="noopener">AWS re/Start Graduate</a>,
+					<a href="https://www.credly.com/badges/8dc86d16-0465-4d77-be04-d9ad1b336c88/public_url" target="_blank" rel="noopener">IBM Z Xplore Advanced</a> and
+					<a href="https://www.credly.com/badges/5eec0a80-5595-49e9-9c56-607e9aba58cc/public_url" target="_blank" rel="noopener">Applied Data Science II (WQU)</a>.
+				</p>
+			</div>
+		</section>
+
+		<!-- Tech stack -->
+		<section class="sec" id="stack" aria-labelledby="stack-title">
+			<div class="inner">
+				<h2 class="sec-title" id="stack-title">Tech stack</h2>
+				<p class="sec-lead">What I work with day to day, and the languages I speak.</p>
+				<div class="stack">
+					<div class="group"><h3>Cloud</h3><ul class="chips"><li>AWS</li><li>Azure</li><li>GCP</li><li>DigitalOcean</li></ul></div>
+					<div class="group"><h3>Containers and OS</h3><ul class="chips"><li>Kubernetes</li><li>Docker</li><li>Talos Linux</li><li>Linux</li><li>RHEL</li><li>Windows</li></ul></div>
+					<div class="group"><h3>On-prem and storage</h3><ul class="chips"><li>Proxmox VE</li><li>Ceph</li></ul></div>
+					<div class="group"><h3>IaC and CI/CD</h3><ul class="chips"><li>Terraform</li><li>Ansible</li><li>Git</li><li>GitLab CI</li><li>GitHub Actions</li></ul></div>
+					<div class="group"><h3>Programming</h3><ul class="chips"><li>Python</li><li>Rust</li><li>PowerShell</li><li>C/C++</li><li>Java</li><li>R</li><li>SQL</li><li>PHP</li></ul></div>
+					<div class="group"><h3>Languages</h3><ul class="langs"><li>Arabic <span>native</span></li><li>English <span>C1</span></li><li>French <span>B2</span></li><li>German <span>B1</span></li></ul></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Projects -->
+		<section class="sec" id="projects" aria-labelledby="projects-title">
+			<div class="inner">
+				<h2 class="sec-title" id="projects-title">Projects</h2>
+				<p class="sec-lead">Machine learning projects from before DevOps became my main job.</p>
+				<ul class="projects">
+					<li><a href="https://github.com/dz07/NLP_SentimentAnalysis_ArabicDialect" target="_blank" rel="noopener"><img src="images/nlp.png" alt="" loading="lazy" /><span>Sentiment analysis in Arabic dialect</span></a></li>
+					<li><a href="https://github.com/dz07/Zdiab_tools" target="_blank" rel="noopener"><img class="contain" src="images/PyPI_logo.svg.png" alt="" loading="lazy" /><span>Zdiab_tools, a Python package</span></a></li>
+					<li><a href="https://github.com/dz07/Lux-AI" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Lux-AI-Challenge/Lux-Design-2021/master/assets/daynightshift.gif" alt="" loading="lazy" /><span>Lux AI, a reinforcement learning game agent</span></a></li>
+					<li><a href="https://github.com/diabelmehdi/Machine-Learning-for-Speaker-Identification" target="_blank" rel="noopener"><img src="images/gmm.png" alt="" loading="lazy" /><span>Voice authentication with machine learning</span></a></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- Education -->
+		<section class="sec" id="education" aria-labelledby="education-title">
+			<div class="inner">
+				<h2 class="sec-title" id="education-title">Education</h2>
+				<div class="edu">
+					<article>
+						<i class="fas fa-university" aria-hidden="true"></i>
+						<h3>Computer Science Engineering</h3>
+						<p class="school">EMSI Casablanca</p>
+						<p>Engineering in Computer Methods Applied to Business Management.</p>
+					</article>
+					<article>
+						<i class="fas fa-atom" aria-hidden="true"></i>
+						<h3>BSc in Science, Mathematics and Informatics</h3>
+						<p class="school">Université Polydisciplinaire Khouribga, 2017–2020</p>
+						<p>Major in Mathematics and Computer Science.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact -->
+		<section class="sec contact" id="contact" aria-labelledby="contact-title">
+			<div class="inner">
+				<h2 class="sec-title" id="contact-title">Contact</h2>
+				<p class="sec-lead">For a skill, a custom build, or a DevOps role on your team.</p>
+				<a class="mail" href="mailto:zohairdiab07@gmail.com">zohairdiab07@gmail.com</a>
+				<ul class="contact-links">
+					<li><a href="https://www.linkedin.com/in/diab-zohair" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a></li>
+					<li><a href="https://github.com/dz07" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+					<li><i class="fas fa-globe-africa" aria-hidden="true"></i>Casablanca, Morocco</li>
+				</ul>
+				<p class="foot">&copy; 2026 Zohair Diab</p>
+			</div>
+		</section>
+
+	</main>
+
+	<script>
+		/* ---------- Sun, moon and sky: live, with a preview slider ---------- */
+		(function () {
+			var S = window.SKY;
+			var orbit = document.getElementById('orbit'), body = document.getElementById('skyBody'), lit = document.getElementById('moonLit');
+			var range = document.getElementById('skyRange'), out = document.getElementById('skyTime'), label = document.getElementById('skyLabel'), liveBtn = document.getElementById('skyLive');
+			var where = document.getElementById('heroWhere'), caption = document.getElementById('dialCaption');
+			var preview = null;
+
+			function moonPath(f) {
+				var r = 48, k = Math.cos(2 * Math.PI * f), waxing = f < 0.5, rx = Math.abs(k) * r;
+				var limb = waxing ? 1 : 0, term = k > 0 ? (waxing ? 0 : 1) : (waxing ? 1 : 0);
+				return 'M50,2 A' + r + ',' + r + ' 0 0 ' + limb + ' 50,98 A' + rx.toFixed(2) + ',' + r + ' 0 0 ' + term + ' 50,2';
+			}
+
+			function render() {
+				var ms = preview === null ? Date.now() : preview;
+				var s = S.state(ms);
+				S.paint(s);
+				var x = 50 + 48 * Math.cos(s.theta), y = 50 - 48 * Math.sin(s.theta);
+				body.style.left = x.toFixed(2) + '%'; body.style.top = y.toFixed(2) + '%';
+				orbit.setAttribute('data-body', s.body);
+				lit.setAttribute('d', moonPath(s.moon.f));
+				var t = S.time(ms);
+				out.textContent = t;
+				var lightPct = Math.round(s.moon.lit * 100);
+				caption.textContent = 'Sunrise ' + S.time(s.rise) + ', sunset ' + S.time(s.set) + '. Moon: ' + s.moon.name.toLowerCase() + ', ' + lightPct + '% lit.';
+				if (preview === null) {
+					where.textContent = 'DevOps and Cloud Ops engineer in Casablanca, where it is ' + t + '.';
+					label.textContent = 'Sky over Casablanca now';
+					range.value = Math.round((ms - S.midnight(ms)) / 60000 / 5) * 5;
+					liveBtn.hidden = true;
+				} else {
+					label.textContent = 'Previewing the sky at';
+					liveBtn.hidden = false;
+				}
+				range.setAttribute('aria-valuetext', t + ' in Casablanca');
+			}
+
+			range.addEventListener('input', function () { preview = S.midnight(Date.now()) + (+range.value) * 60000; render(); });
+			liveBtn.addEventListener('click', function () { preview = null; render(); range.focus(); });
+			render();
+			setInterval(function () { if (preview === null) render(); }, 30000);
+			document.addEventListener('visibilitychange', function () { if (!document.hidden && preview === null) render(); });
+		})();
+
+		/* ---------- Starfield ---------- */
+		(function () {
+			var c = document.getElementById('stars'), x = c.getContext('2d');
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var dpr = Math.min(window.devicePixelRatio || 1, 2), stars = [], raf = 0, W = 0, H = 0;
+			var tints = ['#FFFFFF', '#FFFFFF', '#FFFFFF', '#CFC4FF', '#BFF6FA', '#FFD1EC'];
+			function init() {
+				W = window.innerWidth; H = window.innerHeight;
+				c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+				x.setTransform(dpr, 0, 0, dpr, 0, 0);
+				var n = Math.round(W * H / 4200); stars = [];
+				for (var i = 0; i < n; i++) {
+					var big = Math.random();
+					stars.push({ x: Math.random() * W, y: Math.random() * H, r: 0.35 + big * big * big * 1.5, a: 0.25 + Math.random() * 0.65, p: Math.random() * 6.283, s: 0.4 + Math.random() * 1.4, tw: Math.random() < 0.18, c: tints[(Math.random() * tints.length) | 0] });
+				}
+			}
+			function draw(t) {
+				x.clearRect(0, 0, W, H);
+				for (var i = 0; i < stars.length; i++) {
+					var s = stars[i];
+					x.globalAlpha = s.tw ? s.a * (0.45 + 0.55 * Math.abs(Math.sin(s.p + t * 0.0006 * s.s))) : s.a;
+					x.fillStyle = s.c; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+				}
+			}
+			function visible() { return document.documentElement.getAttribute('data-sky') !== 'day'; }
+			function loop(t) { if (visible()) draw(t); raf = requestAnimationFrame(loop); }
+			function start() { cancelAnimationFrame(raf); if (reduce) { draw(0); } else { raf = requestAnimationFrame(loop); } }
+			init(); start();
+			var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { init(); start(); }, 150); });
+			document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else start(); });
+		})();
+
+		/* ---------- Mobile menu ---------- */
+		(function () {
+			var btn = document.querySelector('.menu-btn'), icon = btn.querySelector('i');
+			function set(open) {
+				document.body.classList.toggle('nav-open', open);
+				btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+				icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+			}
+			btn.addEventListener('click', function () { set(!document.body.classList.contains('nav-open')); });
+			document.querySelectorAll('.side a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+			document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+		})();
+
+		/* ---------- Highlight the section in view ---------- */
+		(function () {
+			var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+			if (!('IntersectionObserver' in window)) return;
+			var io = new IntersectionObserver(function (entries) {
+				entries.forEach(function (e) {
+					if (e.isIntersecting && links[e.target.id]) {
+						Object.keys(links).forEach(function (k) { links[k].classList.remove('is-active'); links[k].removeAttribute('aria-current'); });
+						links[e.target.id].classList.add('is-active'); links[e.target.id].setAttribute('aria-current', 'true');
+					}
+				});
+			}, { rootMargin: '-45% 0px -50% 0px' });
+			document.querySelectorAll('main > section[id]').forEach(function (s) { io.observe(s); });
+		})();
+	</script>
+</body>
 </html>
